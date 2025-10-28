@@ -17,9 +17,6 @@ export default function RecipeDetailModal({ isOpen, recipe, onClose }) {
         <div className="modal-body">
           <div className="card-meta" style={{ marginBottom: 10 }}>
             {category && <span className="badge">{category}</span>}
-            {typeof total_time !== 'undefined' && total_time !== null && (
-              <span>{total_time} min</span>
-            )}
             {tags?.length > 0 && (
               <div className="tag-chips" style={{ marginLeft: 'auto' }}>
                 {tags.map(t => <span key={t} className="chip">{t}</span>)}

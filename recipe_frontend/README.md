@@ -11,8 +11,12 @@ This project provides a minimal React template with a clean, modern UI and minim
 
 ## Configuration
 
-- REACT_APP_API_BASE_URL: Backend base URL (default http://localhost:3001). Create a `.env` with:
+- REACT_APP_API_BASE_URL: Backend base URL (default http://localhost:3001).
+  Create a `.env` file in recipe_frontend with:
+  
   REACT_APP_API_BASE_URL=http://localhost:3001
+
+  When not provided, the app will use http://localhost:3001 automatically in development.
 
 ## Getting Started
 
