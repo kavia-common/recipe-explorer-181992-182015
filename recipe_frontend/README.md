@@ -9,6 +9,11 @@ This project provides a minimal React template with a clean, modern UI and minim
 - **Fast**: Minimal dependencies for quick loading times
 - **Simple**: Easy to understand and modify
 
+## Configuration
+
+- REACT_APP_API_BASE_URL: Backend base URL (default http://localhost:3001). Create a `.env` with:
+  REACT_APP_API_BASE_URL=http://localhost:3001
+
 ## Getting Started
 
 In the project directory, you can run:

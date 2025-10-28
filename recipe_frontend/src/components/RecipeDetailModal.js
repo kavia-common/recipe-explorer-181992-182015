@@ -4,7 +4,8 @@ import React from 'react';
 export default function RecipeDetailModal({ isOpen, recipe, onClose }) {
   /** Modal showing full recipe detail */
   if (!isOpen || !recipe) return null;
-  const { title, description, ingredients = [], instructions = [], category, total_time, tags = [] } = recipe;
+  // Backend schema uses ingredients: [{name, quantity?, unit?}] and steps: [{order, instruction}]
+  const { title, description, ingredients = [], steps = [], category, tags = [] } = recipe;
 
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
@@ -30,15 +31,24 @@ export default function RecipeDetailModal({ isOpen, recipe, onClose }) {
             <>
               <h4>Ingredients</h4>
               <ul>
-                {ingredients.map((ing, idx) => <li key={idx}>{ing}</li>)}
+                {ingredients.map((ing, idx) => {
+                  const parts = [ing.name].filter(Boolean);
+                  const qty = typeof ing.quantity !== 'undefined' && ing.quantity !== null ? ing.quantity : null;
+                  const unit = ing.unit || null;
+                  const meta = [qty, unit].filter(Boolean).join(' ');
+                  return <li key={idx}>{parts.join(' ')} {meta ? `(${meta})` : ''}</li>;
+                })}
               </ul>
             </>
           )}
-          {instructions?.length > 0 && (
+          {steps?.length > 0 && (
             <>
               <h4>Instructions</h4>
               <ol>
-                {instructions.map((step, idx) => <li key={idx}>{step}</li>)}
+                {steps
+                  .slice()
+                  .sort((a, b) => (a.order || 0) - (b.order || 0))
+                  .map((step, idx) => <li key={idx}>{step.instruction}</li>)}
               </ol>
             </>
           )}

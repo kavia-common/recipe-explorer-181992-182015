@@ -1,3 +1,8 @@
+/**
+ * Backend base URL:
+ * - Set REACT_APP_API_BASE_URL in environment for production/dev overrides.
+ * - Defaults to http://localhost:3001 for local FastAPI.
+ */
 const BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3001';
 
 /**

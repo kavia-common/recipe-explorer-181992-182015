@@ -31,10 +31,19 @@ export default function RecipeFormModal({ isOpen, onClose, onSubmit }) {
       const payload = {
         title: title.trim(),
         category: category || undefined,
-        total_time: totalTime ? Number(totalTime) : undefined,
         description: description.trim() || undefined,
-        ingredients: ingredients.split('\n').map(s => s.trim()).filter(Boolean),
-        instructions: instructions.split('\n').map(s => s.trim()).filter(Boolean),
+        // Map newline text to ingredient objects with only name
+        ingredients: ingredients
+          .split('\n')
+          .map(s => s.trim())
+          .filter(Boolean)
+          .map(name => ({ name })),
+        // Map instructions to steps with order and instruction
+        steps: instructions
+          .split('\n')
+          .map(s => s.trim())
+          .filter(Boolean)
+          .map((instruction, idx) => ({ order: idx + 1, instruction })),
         tags: tags.split(',').map(s => s.trim()).filter(Boolean),
       };
       if (!payload.title) {
